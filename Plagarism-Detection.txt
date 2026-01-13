@@ -1,0 +1,543 @@
+Typical architecture
+
+
+
+
+Frontend (React / HTML / Angular)
+        ↓
+Backend (Django or Spring Boot)
+        ↓
+Plagiarism Engine (NLP / Similarity logic)
+        ↓
+Database (PostgreSQL / MySQL)
+
+
+
+
+
+
+1.   High-Level Architecture
+
+
+Frontend (React / HTML / Angular)
+        |
+        |  Google Login (OAuth)
+        |
+Backend (Django REST API / Java Spring Boot)
+        |
+Plagiarism Engine (NLP + Similarity)
+        |
+Database (PostgreSQL / MySQL)
+
+
+
+
+2.  High-Level Architecture (Scenario 2)
+
+
+Frontend (React / Angular)
+        |
+        |  Google Login (OAuth 2.0)
+        |
+Backend (Java Spring Boot REST API)
+        |
+Plagiarism Engine (Java NLP + Similarity)
+        |
+Database (PostgreSQL / MySQL)
+
+
+
+
+
+
+Technology Stack (Recommended)
+
+
+
+✔ Backend (BEST choice)
+
+Python + Django + Django REST Framework
+
+Why?
+
+Faster development
+
+Excellent NLP libraries
+Easy Google OAuth integration
+
+
+
+
+✔ Frontend
+
+Choose ONE:
+
+React.js (best & modern)
+OR HTML + CSS + JS (simpler)
+OR Angular (if team already knows it)
+
+
+
+
+✔ Authentication
+
+Google OAuth 2.0
+
+Use Google Sign-In
+
+Backend verifies Google token
+
+
+
+
+✔ Database
+
+PostgreSQL / MySQL
+
+SQLite for initial development
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+3️⃣ Project Modules (Very Important)
+
+
+Module 1: Google Login (Authentication)
+How it works (Flow)
+
+User clicks "Login with Google" (frontend)
+
+Google authenticates the user
+
+Google sends ID Token to frontend
+
+Frontend sends token to backend
+
+Backend verifies token with Google
+
+Backend creates user session / JWT
+
+Backend (Django) – Libraries
+pip install django-allauth
+pip install dj-rest-auth
+pip install google-auth
+
+
+OR simpler:
+
+Verify Google token manually using google-auth
+
+Backend Logic
+
+Verify token
+
+Extract email, name
+
+Create user if not exists
+
+Return JWT / session
+
+Frontend (React)
+npm install @react-oauth/google
+
+Frontend Example
+<GoogleLogin
+  onSuccess={credentialResponse => {
+    sendTokenToBackend(credentialResponse.credential);
+  }}
+/>
+
+
+
+
+
+
+4️⃣ Backend Responsibilities (Django)
+1️⃣ User Management
+
+Google Login
+
+Store user profile
+
+Track plagiarism checks per user
+
+2️⃣ Plagiarism Engine
+
+Implement algorithms:
+
+Text preprocessing
+
+Similarity calculation
+
+Recommended methods:
+
+TF-IDF + Cosine Similarity
+
+N-grams
+
+Jaccard Similarity
+
+Example Backend Flow
+POST /api/login/google
+POST /api/upload-text
+POST /api/check-plagiarism
+GET  /api/report/{id}
+
+5️⃣ Plagiarism Detection Logic (Core Part)
+Step-by-Step Logic
+
+Clean text (lowercase, remove punctuation)
+
+Tokenize
+
+Convert to vectors (TF-IDF)
+
+Compare with stored documents
+
+Calculate similarity %
+
+Store result
+
+Return report
+
+Python Example (Core Logic)
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+def check_plagiarism(input_text, documents):
+    vectorizer = TfidfVectorizer()
+    vectors = vectorizer.fit_transform([input_text] + documents)
+    similarity = cosine_similarity(vectors[0:1], vectors[1:])
+    return similarity.max() * 100
+
+6️⃣ Frontend Responsibilities
+Pages
+
+Login page (Google button)
+
+Dashboard
+
+Upload text/file page
+
+Results page (similarity % + highlights)
+
+History page
+
+Frontend → Backend Communication
+
+REST APIs
+
+JSON
+
+JWT authentication
+
+7️⃣ Database Design (Simple)
+Tables
+
+User
+
+id
+
+email
+
+name
+
+google_id
+
+Document
+
+id
+
+user_id
+
+content
+
+created_at
+
+PlagiarismResult
+
+id
+
+document_id
+
+similarity_score
+
+matched_source
+
+
+
+
+
+
+
+8️⃣ Development Roadmap (VERY IMPORTANT)
+Phase 1 – Setup (Week 1)
+
+✔ Create Django project
+✔ Create React app
+✔ Setup Google OAuth
+✔ Test login flow
+
+Phase 2 – Plagiarism Core (Week 2)
+
+✔ Implement text upload
+✔ Store documents
+✔ Implement similarity algorithm
+✔ Return plagiarism score
+
+Phase 3 – UI & Reports (Week 3)
+
+✔ Dashboard
+✔ Result visualization
+✔ Highlight copied text
+✔ History
+
+Phase 4 – Final Touch (Week 4)
+
+✔ Error handling
+✔ Security
+✔ Documentation
+✔ Deployment
+
+9️⃣ Deployment (Optional but Impressive)
+
+Backend → Render / Railway / AWS
+
+Frontend → Netlify / Vercel
+
+Database → PostgreSQL
+
+🔑 Final Recommendation (Clear Answer)
+
+✔ Backend: Python + Django REST
+✔ Frontend: React
+✔ Login: Google OAuth 2.0
+✔ Plagiarism Logic: TF-IDF + Cosine Similarity
+
+
+
+
+
+
+
+
+
+
+Yes, Google OAuth 2.0 can be implemented in both Python (Django/FastAPI) and Java (Spring Boot).
+
+There are three valid scenarios for plagiarism detection systems:
+
+Python + Django (Monolithic)
+
+Java + Spring Boot (Enterprise Monolithic)
+
+Microservices / Cloud-Based Architecture
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+✅ PART 1: Choosing the BEST Scenario to Present
+
+I’ll be very direct here.
+
+🎯 BEST SCENARIO TO PRESENT (Recommended)
+🥇 Scenario 1: Python + Django Backend with Google OAuth 2.0
+WHY this is the BEST choice (academically & practically)
+
+✔ Easy to explain to evaluators
+✔ Strong NLP/ML justification (plagiarism = text similarity)
+✔ Faster to implement correctly
+✔ Clean architecture (frontend–backend separation)
+✔ Google OAuth integration is simple & standard
+✔ Widely accepted for college / final-year / mini projects
+
+💡 Most plagiarism detection projects in academia use Python because plagiarism detection is an NLP problem.
+
+🚫 Why NOT Scenario 2 or 3 as primary?
+Scenario 2 (Java + Spring Boot)
+
+More boilerplate
+
+Harder OAuth explanation
+
+Less NLP focus → evaluators may ask “Why Java for text analysis?”
+
+
+
+
+Scenario 3 (Microservices)
+
+Overkill for academic projects
+
+More architecture, less core logic
+
+Risk of incomplete implementation
+
+
+
+
+👉 You can MENTION Scenario 3 as a future enhancement, but not implement it.
+
+✅ Final Decision (Use this line in viva)
+
+“We selected a Python Django–based architecture because plagiarism detection is an NLP-heavy problem, and Python provides strong libraries for text processing and similarity analysis.”
+
+
+
+
+✅ PART 2: Problem Statement (Ready to Use)
+
+You can copy-paste this directly into your report.
+
+
+
+
+📌 Problem Statement
+
+Plagiarism is a growing concern in academic and professional environments due to the easy availability of digital content. Manual plagiarism checking is time-consuming, inefficient, and prone to human error.
+
+Existing solutions are either costly, lack transparency, or are not customizable for institutional needs. Therefore, there is a requirement for an automated, secure, and efficient plagiarism detection system that can analyze textual content and identify similarities with existing documents.
+
+The proposed system aims to develop a web-based plagiarism detection platform that allows users to securely log in using Google OAuth 2.0, submit text or documents, and receive similarity reports using Natural Language Processing (NLP) techniques.
+
+✅ PART 3: Architecture Description (Very Important)
+
+Again, this is submission-ready.
+
+🏗️ System Architecture Description
+
+The proposed plagiarism detection system follows a three-tier architecture consisting of:
+
+1️⃣ Presentation Layer (Frontend)
+
+Developed using React.js
+
+Provides user interface for:
+
+Google Login
+
+Text/document submission
+
+Viewing plagiarism reports
+
+Communicates with backend via REST APIs using JSON
+
+2️⃣ Application Layer (Backend)
+
+Developed using Python Django with Django REST Framework
+
+Responsibilities:
+
+User authentication via Google OAuth 2.0
+
+User session management using JWT
+
+Handling document uploads
+
+Executing plagiarism detection algorithms
+
+Generating similarity reports
+
+3️⃣ Data Layer (Database)
+
+Uses PostgreSQL / MySQL
+
+Stores:
+
+User details
+
+Uploaded documents
+
+Plagiarism results and similarity scores
+
+🔐 Authentication Architecture (Google OAuth 2.0)
+
+The frontend integrates Google Sign-In.
+
+After successful authentication, Google provides an ID token.
+
+The token is sent to the Django backend.
+
+The backend verifies the token using Google APIs.
+
+Upon verification, the user is registered/logged in and issued a JWT.
+
+JWT is used for all secured API requests.
+
+🧠 Plagiarism Detection Architecture
+
+Text preprocessing:
+
+Tokenization
+
+Stop-word removal
+
+Normalization
+
+Feature extraction using TF-IDF
+
+Similarity calculation using Cosine Similarity
+
+The system computes a plagiarism percentage and highlights matched content.
+
+
+
+
+
+✅ PART 4: Architecture Diagram (Textual – for Explanation)
+
+You can explain it like this:
+
+User
+ ↓
+Frontend (React + Google Login)
+ ↓
+Django REST API
+ ↓
+Plagiarism Engine (TF-IDF + Cosine)
+ ↓
+Database (Documents & Results)
+
+
+
+
+
+✅ PART 5: What to Say If Asked “Why This Architecture?”
+
+Use this exact answer:
+
+“We chose a Django-based layered architecture because it provides clear separation of concerns, strong security support through OAuth 2.0, and excellent NLP library integration for plagiarism detection.”
+
+
+
+
+
+✅ Final Summary (One-Line Answer)
+
+The best scenario to present is Python + Django with Google OAuth 2.0 because it balances simplicity, security, and strong plagiarism detection capabilities.
